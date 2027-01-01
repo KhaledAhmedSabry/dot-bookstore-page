@@ -27,9 +27,15 @@ Run on Mobile, all four categories, in Chrome Incognito.
 
 ## 3. Goals
 
-1. **Performance 90+ on Mobile** (from <PERF> today).
-2. **Accessibility 95+ on Mobile**, and every image has an `alt` attribute.
-3. **Every lead is captured by the Notify me form and stored in our CSV file**, with a 400 error for invalid emails.
+All three goals are measurable: each one has a metric, a target, and a way to check it.
+
+| # | Goal | Metric | Target | How we check |
+|---|---|---|---|---|
+| 1 | Performance on Mobile | Lighthouse Performance score | **90+** (from <PERF> today) | Lighthouse Mobile run after Phase 1 |
+| 2 | Accessibility on Mobile | Lighthouse Accessibility score + `alt` coverage | **95+** and **100%** of images have `alt` | Lighthouse Mobile run + manual check of `index.html` |
+| 3 | Lead capture on the Notify me form | % of valid submissions that return **201** and appear as a new row in `waitlist.csv` | **100%** of valid submissions, and **0** unvalidated leads stored | Postman collection (Lab #01) + read `waitlist.csv` after each test run |
+
+> Note: Goals 1 and 2 apply to the current site and are checked after Phase 1. Goal 3 applies to the new Notify me form and is checked at the end of Phase 3 (the same way we checked it in Lab #01).
 
 ## 4. Proposed site pages and features — static or full-stack
 
@@ -47,9 +53,9 @@ Run on Mobile, all four categories, in Chrome Incognito.
 
 ## 6. Plan — phases 1, 2, 3
 
-- **Phase 1 — Fix today's site (1 week).** HTTPS, compressed images, contrast and alt text, meta description. Ships: a fast, accessible, SEO-friendly static site.
-- **Phase 2 — Rebuild static pages (2 weeks).** New Home and About pages with a shared layout and components. Ships: a clean static site ready to host the catalogue.
-- **Phase 3 — Full-stack features (3 weeks).** Catalogue with search, and the Notify me form with POST to `/api/leads` and CSV storage. Ships: the searchable catalogue and the working waitlist.
+- **Phase 1 — Fix today's site (1 week).** HTTPS, compressed images, contrast and alt text, meta description. **Ships:** a fast, accessible, SEO-friendly static site. **Verifies Goals 1 and 2** with a Lighthouse Mobile run (Performance 90+, Accessibility 95+, 100% `alt`).
+- **Phase 2 — Rebuild static pages (2 weeks).** New Home and About pages with a shared layout and components. **Ships:** a clean static site ready to host the catalogue. **Keeps Goals 1 and 2 green** after the rebuild.
+- **Phase 3 — Full-stack features (3 weeks).** Catalogue with search, and the Notify me form with POST to `/api/leads` and CSV storage. **Ships:** the searchable catalogue and the working waitlist. **Verifies Goal 3** with the Lab #01 Postman collection (100% of valid submissions → 201 → new row in `waitlist.csv`, 0 unvalidated leads stored).
 
 ## 7. How we work
 
